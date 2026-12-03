@@ -359,4 +359,6 @@ img{ max-width:100%; display:block; }
   .section{ padding:90px 0; }
   .footer-inner{ grid-template-columns:1fr; }
   .cta-banner{ background-attachment:scroll; }
+  .hero-actions{ gap:12px; padding:0 18px; }
+  .hero-actions .btn{ padding:13px 22px; font-size:.9rem; }
 }
