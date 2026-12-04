@@ -135,13 +135,14 @@ section{padding-block:clamp(60px,8vw,110px)}
 .grp-h h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,2vw,22px)}
 .grp-h span{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
 
-/* card clicavel + visualizador embutido */
-.case[data-projeto]{cursor:pointer}
-.case[data-projeto] .thumb::after{content:'Abrir projeto';position:absolute;inset:auto auto 12px 14px;z-index:2;
+/* card clicavel + player de video */
+.case[data-video]{cursor:pointer}
+.case[data-video] .thumb::after{content:'▶  Ver vídeo';position:absolute;inset:auto auto 12px 14px;z-index:2;
   font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#000;background:var(--gold);
   padding:6px 12px;border-radius:99px;opacity:0;transform:translateY(6px);transition:.3s var(--ease)}
-.case[data-projeto]:hover .thumb::after,.case[data-projeto]:focus-visible .thumb::after{opacity:1;transform:none}
-.case[data-projeto] .thumb{position:relative}
+.case[data-video]:hover .thumb::after,.case[data-video]:focus-visible .thumb::after{opacity:1;transform:none}
+.case[data-video] .thumb{position:relative}
+@media (hover:none){.case[data-video] .thumb::after{opacity:1;transform:none}}
 
 #viewer{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;background:var(--bg)}
 #viewer.on{display:flex}
@@ -157,7 +158,7 @@ body.locked{overflow:hidden}
   overflow:hidden;text-overflow:ellipsis}
 .vbar .vtit span{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
 .vbar .vfull{margin-left:auto}
-#viewer iframe{flex:1;width:100%;border:0;background:#fff}
+#viewer video{flex:1;width:100%;min-height:0;background:#000;object-fit:contain}
 @media(max-width:620px){.vbar .vtit span{display:none}}
 .pill{font-family:var(--mono);font-size:10.5px;color:var(--gold);border:1px solid var(--line-2);border-radius:100px;padding:5px 10px;white-space:nowrap;flex:none}
 
@@ -401,9 +402,9 @@ footer a.fl:hover{color:var(--gold)}
       <button data-f="organizacao">Organização</button>
     </div>
 
-    <div class="grp-h" data-rv><h3>Projetos interativos</h3><span>Clique no card e navegue pelo site</span></div>
+    <div class="grp-h" data-rv><h3>Sites e landing pages</h3><span>Clique no card e assista ao vídeo</span></div>
     <div class="grid" id="grid">
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/hamburgueria-brasa/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="brasa">
         <div class="thumb"><img src="shots/brasa.png" alt="Brasa 66 — hamburgueria artesanal" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Brasa 66</h3><span class="pill">Landing page</span></div>
@@ -411,7 +412,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">O hambúrguer se monta na tela conforme a pessoa rola a página: são 85 quadros trocados quadro a quadro, sem vídeo. A montagem vira o próprio argumento de venda do produto.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/venda-de-carros/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="autocar">
         <div class="thumb"><img src="shots/vendacarros.png" alt="AutoCar Motors — concessionária" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>AutoCar Motors</h3><span class="pill">Landing page</span></div>
@@ -419,7 +420,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Landing page para uma concessionária: coloca o estoque em destaque, valoriza cada veículo com fotos e informações e leva o cliente direto ao WhatsApp da loja para fechar negócio.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/nasser-coutinho/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="nasser">
         <div class="thumb"><img src="shots/nasser.png" alt="Nasser & Coutinho — arquitetura" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Nasser &amp; Coutinho</h3><span class="pill">Site institucional</span></div>
@@ -427,7 +428,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Site institucional de um escritório de arquitetura e engenharia. Apresenta a empresa e seus projetos com uma imagem sólida e profissional, passando autoridade para conquistar novos clientes.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/psicologa-ana/site/anasiteoficial.html">
+      <div class="case" data-pillar="visibilidade" data-video="ana">
         <div class="thumb"><img src="shots/ana.png" alt="Ana Maria Psicóloga — landing page" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Ana Maria · Psicóloga</h3><span class="pill">Landing page</span></div>
@@ -435,7 +436,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Landing page de uma psicóloga especializada em avaliação de TEA e TDAH. Explica os atendimentos com acolhimento e clareza e facilita o contato e o agendamento pelo WhatsApp.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/modelos-bar/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="ambar">
         <div class="thumb"><img src="shots/ambar.png" alt="Âmbar — bar de autor" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Âmbar</h3><span class="pill">Site</span></div>
@@ -443,7 +444,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Estrutura de apresentação criada para um cliente de São Paulo: a página de um bar de autor, com identidade elegante e sofisticada, pensada para valorizar a experiência da casa e as reservas.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/drytech-manaus/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="drytech">
         <div class="thumb"><img src="shots/drytech.png" alt="Dry Tech — estética automotiva" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Dry Tech</h3><span class="pill">Landing page</span></div>
@@ -451,7 +452,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Landing page de uma empresa de estética automotiva. Apresenta os serviços de forma direta e leva o cliente ao agendamento, destacando cuidado e resultado no visual do carro.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade" data-projeto="projetos/vitor-hugo/landing-page/index.html">
+      <div class="case" data-pillar="visibilidade" data-video="vitor">
         <div class="thumb"><img src="shots/vitorhugo.png" alt="Victor Hugo Redação — curso de redação" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Victor Hugo Redação</h3><span class="pill">Landing page</span></div>
@@ -459,35 +460,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Landing page para um curso de redação focado no ENEM. Reúne a proposta do professor, provas de aprovação dos alunos e chamada para matrícula, com uma identidade forte e motivadora.</p>
         </div>
       </div>
-    </div>
-
-    <div class="grp-h" data-rv><h3>Mais projetos</h3><span>Sistemas e sites apresentados em imagem</span></div>
-    <div class="grid" id="grid2">
-      <div class="case" data-pillar="organizacao otimizacao">
-        <div class="thumb"><img src="shots/vinhedo.png" alt="Vinhedo Rio &amp; Mar — dashboard do sistema do restaurante" loading="lazy"></div>
-        <div class="case-body">
-          <div class="cb-head"><h3>Vinhedo Rio &amp; Mar</h3><span class="pill">Sistema interno</span></div>
-          <div class="cat">Restaurante · Sistema completo + equipe de IA</div>
-          <p class="cdesc">Sistema completo para restaurante: PDV, estoque, compras, financeiro e relatórios num só lugar. Junto vem uma equipe de IA que funciona como assistente pessoal — responde na hora qualquer pergunta sobre o sistema — e atua forte no tráfego pago.</p>
-        </div>
-      </div>
-      <div class="case" data-pillar="organizacao">
-        <div class="thumb"><img src="shots/petlux.webp" alt="PetLux — dashboard do sistema para pet shop" loading="lazy"></div>
-        <div class="case-body">
-          <div class="cb-head"><h3>PetLux</h3><span class="pill">Sistema interno</span></div>
-          <div class="cat">Pet shop · Sistema de gestão + assistente de IA</div>
-          <p class="cdesc">Gestão completa para pet shop: PDV, caixa, agenda, banho &amp; tosa, estoque, financeiro e comissões, com assistente de IA integrado e acesso separado por perfil de funcionário.</p>
-        </div>
-      </div>
-      <div class="case" data-pillar="organizacao otimizacao">
-        <div class="thumb"><img src="shots/saymore.webp" alt="Saymore — plataforma de inglês" loading="lazy"></div>
-        <div class="case-body">
-          <div class="cb-head"><h3>Saymore · Plataforma de inglês com jogo</h3><span class="pill">Plataforma</span></div>
-          <div class="cat">Educação · Plataforma web para professora e alunos</div>
-          <p class="cdesc">Área da professora (alunos, agenda, financeiro, relatórios) e área do aluno (aulas, materiais, notas). Inclui um jogo para treinar inglês, com XP, vidas, missões e conquistas.</p>
-        </div>
-      </div>
-      <div class="case" data-pillar="visibilidade">
+      <div class="case" data-pillar="visibilidade" data-video="lisboa">
         <div class="thumb"><img src="shots/lisboa.webp" alt="Lisboa Wear — loja 3D com camisetas na parede" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Lisboa Wear · Loja 3D</h3><span class="pill">Site 3D</span></div>
@@ -495,7 +468,7 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Loja imersiva em 3D: as camisetas ficam penduradas numa parede grafitada, giram 360° ao clicar e mostram tecido, tamanhos e preço. A vitrine vira experiência.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade">
+      <div class="case" data-pillar="visibilidade" data-video="luan">
         <div class="thumb"><img src="shots/luan.webp" alt="Luan — guia em Morro de São Paulo" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Luan · Guia em Morro de SP</h3><span class="pill">Site</span></div>
@@ -503,12 +476,40 @@ footer a.fl:hover{color:var(--gold)}
           <p class="cdesc">Site de um guia turístico em Morro de São Paulo: apresenta os passeios de bugue, lancha, barco de fundo transparente e quadriciclo, com reserva direto no WhatsApp.</p>
         </div>
       </div>
-      <div class="case" data-pillar="visibilidade">
+      <div class="case" data-pillar="visibilidade" data-video="decore">
         <div class="thumb"><img src="shots/decore.webp" alt="Decore — decoração de festas em Manaus" loading="lazy"></div>
         <div class="case-body">
           <div class="cb-head"><h3>Decore</h3><span class="pill">Site</span></div>
           <div class="cat">Decoração de festas · Site</div>
           <p class="cdesc">Site de uma decoradora de festas em Manaus: mostra o projeto desenhado ao lado da festa pronta e leva o cliente direto ao orçamento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp-h" data-rv><h3>Sistemas e plataformas</h3><span>Vídeo navegando pelas telas de cada sistema</span></div>
+    <div class="grid" id="grid2">
+      <div class="case" data-pillar="organizacao otimizacao" data-video="vinhedo">
+        <div class="thumb"><img src="shots/vinhedo.png" alt="Vinhedo Rio &amp; Mar — dashboard do sistema do restaurante" loading="lazy"></div>
+        <div class="case-body">
+          <div class="cb-head"><h3>Vinhedo Rio &amp; Mar</h3><span class="pill">Sistema interno</span></div>
+          <div class="cat">Restaurante · Sistema completo + equipe de IA</div>
+          <p class="cdesc">Sistema completo para restaurante: PDV, estoque, compras, financeiro e relatórios num só lugar. Junto vem uma equipe de IA que funciona como assistente pessoal — responde na hora qualquer pergunta sobre o sistema — e atua forte no tráfego pago.</p>
+        </div>
+      </div>
+      <div class="case" data-pillar="organizacao" data-video="petlux">
+        <div class="thumb"><img src="shots/petlux.webp" alt="PetLux — dashboard do sistema para pet shop" loading="lazy"></div>
+        <div class="case-body">
+          <div class="cb-head"><h3>PetLux</h3><span class="pill">Sistema interno</span></div>
+          <div class="cat">Pet shop · Sistema de gestão + assistente de IA</div>
+          <p class="cdesc">Gestão completa para pet shop: PDV, caixa, agenda, banho &amp; tosa, estoque, financeiro e comissões, com assistente de IA integrado e acesso separado por perfil de funcionário.</p>
+        </div>
+      </div>
+      <div class="case" data-pillar="organizacao otimizacao" data-video="saymore">
+        <div class="thumb"><img src="shots/saymore.webp" alt="Saymore — plataforma de inglês" loading="lazy"></div>
+        <div class="case-body">
+          <div class="cb-head"><h3>Saymore · Plataforma de inglês com jogo</h3><span class="pill">Plataforma</span></div>
+          <div class="cat">Educação · Plataforma web para professora e alunos</div>
+          <p class="cdesc">Área da professora (alunos, agenda, financeiro, relatórios) e área do aluno (aulas, materiais, notas). Inclui um jogo para treinar inglês, com XP, vidas, missões e conquistas.</p>
         </div>
       </div>
     </div>
@@ -564,7 +565,7 @@ btns.forEach(b=>b.onclick=()=>{
   cases.forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.pillar.split(' ').includes(f)));
 });
 </script>
-<!-- VISUALIZADOR DE PROJETO (mesma aba) -->
+<!-- PLAYER DE VIDEO DO PROJETO -->
 <div id="viewer" aria-hidden="true">
   <div class="vbar">
     <button type="button" id="vback" aria-label="Voltar ao portfólio">
@@ -573,43 +574,44 @@ btns.forEach(b=>b.onclick=()=>{
     </button>
     <div class="vsep"></div>
     <div class="vtit"><b id="vnome"></b><span id="vcat"></span></div>
-    <a class="vfull" id="vfull" href="#" target="_blank" rel="noopener" title="Abrir em tela cheia (nova aba)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
-      Tela cheia
-    </a>
+    <button type="button" class="vfull" id="vrestart" title="Assistir do início">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+      Recomeçar
+    </button>
   </div>
-  <iframe id="vframe" title="Projeto" src="about:blank"></iframe>
+  <video id="vvideo" controls playsinline muted preload="metadata"></video>
 </div>
 
 <script>
 (function(){
-  const viewer=document.getElementById('viewer'), frame=document.getElementById('vframe'),
-        vnome=document.getElementById('vnome'), vcat=document.getElementById('vcat'), vfull=document.getElementById('vfull');
+  const viewer=document.getElementById('viewer'), video=document.getElementById('vvideo'),
+        vnome=document.getElementById('vnome'), vcat=document.getElementById('vcat');
 
   // Estado no hash: voltar do navegador e link direto funcionam de graça,
   // inclusive abrindo o arquivo direto (file://), onde pushState trava.
   function abrir(card){
-    const url=encodeURI(card.dataset.projeto);
+    const url='videos/'+card.dataset.video+'.mp4';
     vnome.textContent=card.querySelector('h3').textContent;
     vcat.textContent=card.querySelector('.cat').textContent;
-    vfull.href=url;
-    if(frame.getAttribute('src')!==url) frame.src=url;
+    if(video.getAttribute('src')!==url){ video.src=url; video.poster=card.querySelector('.thumb img').src; }
+    video.play().catch(()=>{});
     viewer.classList.add('on'); viewer.setAttribute('aria-hidden','false'); document.body.classList.add('locked');
   }
   function fechar(){
     viewer.classList.remove('on'); viewer.setAttribute('aria-hidden','true'); document.body.classList.remove('locked');
-    frame.src='about:blank';
+    video.pause(); video.removeAttribute('src'); video.load();
   }
   function sincronizar(){
     if(!location.hash.startsWith('#ver/')) return fechar();
-    const card=document.querySelector('.case[data-projeto="'+decodeURI(location.hash.slice(5))+'"]');
+    const card=document.querySelector('.case[data-video="'+location.hash.slice(5)+'"]');
     card?abrir(card):fechar();
   }
 
-  document.getElementById('grid').addEventListener('click',e=>{
-    const card=e.target.closest('.case[data-projeto]');
-    if(card) location.hash='ver/'+encodeURI(card.dataset.projeto);
+  document.getElementById('trabalho').addEventListener('click',e=>{
+    const card=e.target.closest('.case[data-video]');
+    if(card) location.hash='ver/'+card.dataset.video;
   });
+  document.getElementById('vrestart').onclick=()=>{video.currentTime=0;video.play().catch(()=>{})};
   document.getElementById('vback').onclick=()=>history.back();
   addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('on'))history.back()});
   addEventListener('hashchange',sincronizar);
